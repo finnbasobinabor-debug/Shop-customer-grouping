@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop Customer Grouping</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#66665f;--card:#fff;--line:#e3e3dc;--acc:#2b6cb0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--fg:#ececE6;--mut:#a3a39a;--card:#1e1e1c;--line:#34342f;--acc:#7fb3ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--fg:#ececE6;--mut:#a3a39a;--card:#1e1e1c;--line:#34342f;--acc:#7fb3ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:1.7rem;margin:0 0 6px}
+h2{font-size:1.15rem;margin:30px 0 10px}
+p{margin:0 0 10px}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.big{font-size:1.5rem;font-weight:700;color:var(--acc)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:.92rem}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Shop Customer Grouping</h1>
+<p class="mut">Machine learning group project: segmenting shoppers with K-Means clustering.</p>
+
+<h2>Goal</h2>
+<p>Group 200 shop customers by age, annual income and spending score, so a shop owner can treat each group differently with the right offers.</p>
+
+<h2>Method</h2>
+<div class="card"><b>Data:</b> Mall Customers dataset (200 rows, 5 columns). <a href="https://www.kaggle.com/vjchoudhary7/customer-segmentation-tutorial-in-python">Dataset on Kaggle</a></div>
+<div class="card"><b>Preprocessing:</b> check missing values and duplicates, encode gender, scale features with StandardScaler.</div>
+<div class="card"><b>Model:</b> K-Means. The number of clusters (k = 6) was chosen with the elbow method and silhouette score.</div>
+
+<h2>Evaluation</h2>
+<div class="grid">
+<div class="card"><div class="big">0.428</div>Silhouette (higher is better)</div>
+<div class="card"><div class="big">0.825</div>Davies-Bouldin (lower is better)</div>
+<div class="card"><div class="big">135.1</div>Calinski-Harabasz (higher is better)</div>
+</div>
+<p class="mut">Compared with Hierarchical clustering (silhouette 0.42) and DBSCAN (0.273). K-Means scored highest.</p>
+
+<h2>Customer segments</h2>
+<div class="wrap"><table>
+<tr><th>Segment</th><th>Customers</th><th>Avg age</th><th>Income (k$)</th><th>Spend score</th><th>Action</th></tr>
+<tr><td>VIP shoppers</td><td>39</td><td>32.7</td><td>86.5</td><td>82.1</td><td>Reward and retain</td></tr>
+<tr><td>Wealthy savers</td><td>33</td><td>41.9</td><td>88.9</td><td>17.0</td><td>Target with promotions</td></tr>
+<tr><td>Young big spenders</td><td>23</td><td>25.0</td><td>25.3</td><td>77.6</td><td>Loyalty offers</td></tr>
+<tr><td>Budget-conscious</td><td>21</td><td>45.5</td><td>26.3</td><td>19.4</td><td>Discount deals</td></tr>
+<tr><td>Young average shoppers</td><td>39</td><td>26.8</td><td>57.1</td><td>48.1</td><td>Grow with offers</td></tr>
+<tr><td>Older average shoppers</td><td>45</td><td>56.3</td><td>54.3</td><td>49.1</td><td>Keep satisfied</td></tr>
+</table></div>
+
+<h2>Team roles</h2>
+<p class="mut">Presenter · Developers · Requirements gathering · Dataset collection · Data preprocessing · Algorithm selection · Model testing and evaluation · Documentation and report writing</p>
+</main>
+</body>
+</html>
